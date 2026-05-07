@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Appointments - HealthCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container glass-card">
+  <center><h1>📅 My Appointments</h1></center>
+
+  {% if appointments %}
+    <div class="orders-table-wrapper">
+	<table class="orders-table">
+	  <thead>
+		<tr>
+		  <th>Sr No.</th>
+		  <th>Date</th>
+		  <th>Time</th>
+		  <th>Doctor</th>
+		  <th>Status</th>
+		</tr>
+	  </thead>
+		<tbody>
+  {% for appt in appointments %}
+  <tr>
+    <td>{{ loop.index }}</td>
+    <td>
+      {% set date_value = appt.appointment_date or appt.date %}
+      {% if date_value %}
+        {% set parts = date_value.split('-') %}
+        {{ parts[2] }}/{{ parts[1] }}/{{ parts[0] }}
+      {% else %}
+        -
+      {% endif %}
+    </td>
+    <td>
+      {{ appt.appointment_time or appt.time or '-' }}
+    </td>
+    <td>{{ appt.doctor or appt.doctor_name or 'Unknown' }}</td>
+    <td>
+      {% set raw_status = appt.status or appt.appointment_status or appt.state or '-' %}
+      {% set status_value = raw_status|lower %}
+      <span class="status-badge
+        {% if status_value == 'pending' %}status-pending{% endif %}
+        {% if status_value == 'confirmed' %}status-confirmed{% endif %}
+        {% if status_value == 'completed' %}status-completed{% endif %}
+        {% if status_value == 'cancelled' %}status-cancelled{% endif %}
+        {% if status_value == 'order placed' %}status-order-placed{% endif %}
+        {% if status_value == 'in progress' %}status-in-progress{% endif %}
+      ">
+        {{ raw_status }}
+      </span>
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
+
+	</table>
+
+    </div>
+  {% else %}
+    <p>No appointments yet.</p>
+  {% endif %}
+
+  <!-- Back to Dashboard -->
+  <div class="center-card mt-2">
+    <a href="{{ url_for('dashboard') }}" class="btn-red">⬅ Back to Dashboard</a>
+  </div>
+</div>
+
+</body>
+</html>

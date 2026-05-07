@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Prescriptions - HealthCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+ <center> <h1>Your Uploaded Prescriptions</h1></center>
+
+  {% if prescriptions %}
+    <div class="prescription-list">
+      {% for p in prescriptions %}
+        <div class="prescription-item">
+          <span class="file-name">
+            {{ p.prescription_filename }}
+            {% if p.date %}
+              {% set parts = p.date.split('-') %}
+              ({{ parts[2] }}/{{ parts[1] }}/{{ parts[0] }})
+            {% else %}
+              (No date)
+            {% endif %}
+          </span>
+          <a href="{{ url_for('download_prescription', filename=p.prescription_filename) }}" class="btn-white">⬇ Download</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No prescriptions uploaded yet.</p>
+  {% endif %}
+
+  <!-- Back button -->
+  <div class="center-card mt-2">
+    <a href="{{ url_for('dashboard') }}" class="btn-red">← Back to Dashboard</a>
+  </div>
+</div>
+
+</body>
+</html>

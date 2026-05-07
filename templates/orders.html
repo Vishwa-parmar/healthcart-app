@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders - HealthCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+  <center><h1>📦 My Orders</h1></center>
+
+  {% if orders %}
+    <div class="orders-table-wrapper">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Sr No.</th>
+            <th>Date</th>
+            <th>Delivery Mode</th>
+            <th>Address</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>
+              {% if order.date %}
+                {% set parts = order.date.split('-') %}
+                {{ parts[2] }}/{{ parts[1] }}/{{ parts[0] }}
+              {% else %}
+                -
+              {% endif %}
+            </td>
+            <td>{{ order.delivery_mode }}</td>
+            <td>{{ order.address }}</td>
+            <td>
+              <span class="status-badge 
+                {% if order.status == 'Pending' %}status-pending{% endif %}
+                {% if order.status == 'Delivered' %}status-delivered{% endif %}
+                {% if order.status == 'Cancelled' %}status-cancelled{% endif %}">
+                {{ order.status }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No orders yet.</p>
+  {% endif %}
+
+  <div class="center-card mt-2">
+    <a href="{{ url_for('dashboard') }}" class="btn-red">⬅ Back to Dashboard</a>
+  </div>
+</div>
+
+</body>
+</html>

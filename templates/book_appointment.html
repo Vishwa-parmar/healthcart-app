@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment - HealthCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+  <center><h1>🩺 Book a Home Physician Appointment</h1></center>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message alert alert-{{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" enctype="multipart/form-data">
+    
+    <!-- Doctor Selection -->
+    <label for="doctor">Select Doctor:</label>
+    <select name="doctor" required>
+      <option value="" disabled selected>Choose your doctor</option>
+      <option value="Dr. Aanya (Cardiologist, CityCare Hospital)">Dr. Aanya (Cardiologist, CityCare Hospital)</option>
+      <option value="Dr. Raj (Dermatologist, GreenLeaf Clinic)">Dr. Raj (Dermatologist, GreenLeaf Clinic)</option>
+      <option value="Dr. Meera (Neurologist, Metro Health)">Dr. Meera (Neurologist, Metro Health)</option>
+      <option value="Dr. Kabir (Pediatrician, Sunrise Hospital)">Dr. Kabir (Pediatrician, Sunrise Hospital)</option>
+      <option value="Dr. Ishita (ENT Specialist, Fortis Health)">Dr. Ishita (ENT Specialist, Fortis Health)</option>
+      <option value="Dr. Aarav (Gynecologist, GlobalCare)">Dr. Aarav (Gynecologist, GlobalCare)</option>
+      <option value="Dr. Simran (Orthopedic, Wellness Center)">Dr. Simran (Orthopedic, Wellness Center)</option>
+      <option value="Dr. Rohan (Psychiatrist, Apollo Medicals)">Dr. Rohan (Psychiatrist, Apollo Medicals)</option>
+      <option value="Dr. Nisha (Dentist, Lifeline Clinic)">Dr. Nisha (Dentist, Lifeline Clinic)</option>
+      <option value="Dr. Veer (Oncologist, Medico Hospital)">Dr. Veer (Oncologist, Medico Hospital)</option>
+      <option value="Dr. Priya (General Physician, Nova Clinic)">Dr. Priya (General Physician, Nova Clinic)</option>
+      <option value="Dr. Karan (Nephrologist, Prime Health)">Dr. Karan (Nephrologist, Prime Health)</option>
+      <option value="Dr. Tanya (Endocrinologist, CareWell Hospital)">Dr. Tanya (Endocrinologist, CareWell Hospital)</option>
+      <option value="Dr. Aditya (Urologist, SunCare Hospital)">Dr. Aditya (Urologist, SunCare Hospital)</option>
+      <option value="Dr. Neha (Gastroenterologist, Pulse Clinic)">Dr. Neha (Gastroenterologist, Pulse Clinic)</option>
+      <option value="Dr. Vikram (Pulmonologist, BreathWell Center)">Dr. Vikram (Pulmonologist, BreathWell Center)</option>
+      <option value="Dr. Divya (Ophthalmologist, Vision Plus)">Dr. Divya (Ophthalmologist, Vision Plus)</option>
+      <option value="Dr. Harsh (Rheumatologist, HealWell Clinic)">Dr. Harsh (Rheumatologist, HealWell Clinic)</option>
+      <option value="Dr. Anjali (Psychologist, Tranquil Minds)">Dr. Anjali (Psychologist, Tranquil Minds)</option>
+      <option value="Dr. Rishabh (Radiologist, MaxCare Hospital)">Dr. Rishabh (Radiologist, MaxCare Hospital)</option>
+      <option value="Dr. Sneha (Allergist, BreatheFree Center)">Dr. Sneha (Allergist, BreatheFree Center)</option>
+      <option value="Dr. Ankit (Surgeon, Medline Hospital)">Dr. Ankit (Surgeon, Medline Hospital)</option>
+      <option value="Dr. Shreya (Diabetologist, SugarControl Clinic)">Dr. Shreya (Diabetologist, SugarControl Clinic)</option>
+      <option value="Dr. Manav (Physiotherapist, FlexCare Center)">Dr. Manav (Physiotherapist, FlexCare Center)</option>
+      <option value="Dr. Kriti (Speech Therapist, Harmony Clinic)">Dr. Kriti (Speech Therapist, Harmony Clinic)</option>
+      <option value="Dr. Dev (Hematologist, RedCross Hospital)">Dr. Dev (Hematologist, RedCross Hospital)</option>
+      <option value="Dr. Naina (Dermatologist, ClearSkin Clinic)">Dr. Naina (Dermatologist, ClearSkin Clinic)</option>
+      <option value="Dr. Aarohi (Pediatrician, HappyKids Hospital)">Dr. Aarohi (Pediatrician, HappyKids Hospital)</option>
+      <option value="Dr. Tanmay (Gynecologist, Blossom Clinic)">Dr. Tanmay (Gynecologist, Blossom Clinic)</option>
+      <option value="Dr. Varun (ENT Specialist, HearWell Hospital)">Dr. Varun (ENT Specialist, HearWell Hospital)</option>
+      <option value="Dr. Sanaya (Cardiologist, HeartBeat Clinic)">Dr. Sanaya (Cardiologist, HeartBeat Clinic)</option>
+      <option value="Dr. Rhea (Psychiatrist, MindSpring Hospital)">Dr. Rhea (Psychiatrist, MindSpring Hospital)</option>
+      <option value="Dr. Om (Orthopedic, BoneCare Center)">Dr. Om (Orthopedic, BoneCare Center)</option>
+      <option value="Dr. Jiya (Dentist, SmileBright Clinic)">Dr. Jiya (Dentist, SmileBright Clinic)</option>
+      <option value="Dr. Ishan (Neurologist, NeuroPoint Hospital)">Dr. Ishan (Neurologist, NeuroPoint Hospital)</option>
+      <option value="Dr. Pooja (General Physician, PulseCare)">Dr. Pooja (General Physician, PulseCare)</option>
+      <option value="Dr. Neil (Urologist, BladderWell Hospital)">Dr. Neil (Urologist, BladderWell Hospital)</option>
+      <option value="Dr. Tara (Endocrinologist, HormoneCare)">Dr. Tara (Endocrinologist, HormoneCare)</option>
+      <option value="Dr. Dhruv (Pulmonologist, Airway Clinic)">Dr. Dhruv (Pulmonologist, Airway Clinic)</option>
+      <option value="Dr. Kavya (Gastroenterologist, GutHealth Clinic)">Dr. Kavya (Gastroenterologist, GutHealth Clinic)</option>
+      <option value="Dr. Yash (Ophthalmologist, EyeFocus Center)">Dr. Yash (Ophthalmologist, EyeFocus Center)</option>
+      <option value="Dr. Anaya (Allergist, ReliefCare Hospital)">Dr. Anaya (Allergist, ReliefCare Hospital)</option>
+      <option value="Dr. Sarthak (Radiologist, MedScan Hospital)">Dr. Sarthak (Radiologist, MedScan Hospital)</option>
+      <option value="Dr. Ritu (Hematologist, LifeBlood Clinic)">Dr. Ritu (Hematologist, LifeBlood Clinic)</option>
+      <option value="Dr. Omkar (Physiotherapist, ActiveBody Clinic)">Dr. Omkar (Physiotherapist, ActiveBody Clinic)</option>
+      <option value="Dr. Myra (Speech Therapist, TalkEase Clinic)">Dr. Myra (Speech Therapist, TalkEase Clinic)</option>
+      <option value="Dr. Aaryan (Surgeon, Precision Hospital)">Dr. Aaryan (Surgeon, Precision Hospital)</option>
+      <option value="Dr. Kiara (Diabetologist, GlucoCare Hospital)">Dr. Kiara (Diabetologist, GlucoCare Hospital)</option>
+    </select>
+
+    <!-- Report Upload -->
+    <label for="report">Upload Report:</label>
+    <input type="file" name="report">
+
+    <!-- Appointment Date -->
+    <label>Date of Appointment:</label>
+    <input type="date" name="appointment_date" required>
+
+    <!-- Submit -->
+    <button type="submit" class="btn-red">Book Appointment</button>
+  </form>
+
+  <!-- Back -->
+  <div class="center-card mt-2">
+    <a href="{{ url_for('dashboard') }}" class="btn-red">&larr; Back to Dashboard</a>
+  </div>
+</div>
+
+</body>
+</html>

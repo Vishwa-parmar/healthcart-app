@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Alternative Medicines</title>
+</head>
+<body>
+
+<h2>🔍 Search Alternative Medicines</h2>
+
+<form method="POST">
+    <input type="text" name="query" placeholder="Enter brand or salt name" required>
+    <button type="submit">Search</button>
+</form>
+
+{% if results %}
+    <h3>🔍 Search Results for: {{ matched_brand or matched_salt }}</h3>
+    <p><strong>Salt:</strong> {{ matched_salt }}</p>
+    <h4>💊 Alternatives:</h4>
+    <ul>
+    {% for med in results %}
+        <li>
+            <a href="{{ url_for('order', medicine=med) }}">{{ med }}</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% elif request.method == 'POST' %}
+    <p>No alternatives found. Try another brand or salt name.</p>
+{% endif %}
+
+<a href="{{ url_for('order') }}">← Back to Order Page</a>
+
+
+</body>
+</html>

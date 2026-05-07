@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Medicines - HealthCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <script>
+    function toggleAddressField() {
+      const selected = document.querySelector('input[name="mode"]:checked');
+      const addressBox = document.getElementById("address-box");
+      addressBox.style.display = (selected && selected.value === "Home Delivery") ? "block" : "none";
+    }
+
+    function openSearchModal() {
+      document.getElementById('searchModal').style.display = 'flex';
+      document.getElementById('searchResults').innerHTML = '';
+      document.getElementById('searchQuery').value = '';
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').style.display = 'none';
+    }
+
+    function searchAlternatives() {
+      const query = document.getElementById('searchQuery').value.trim();
+      if (!query) return;
+
+      fetch(`/search-alternatives?query=${encodeURIComponent(query)}`)
+        .then(res => res.json())
+        .then(data => {
+          const resultsDiv = document.getElementById('searchResults');
+          resultsDiv.innerHTML = '';
+          if (data.results.length > 0) {
+            data.results.forEach(brand => {
+              const div = document.createElement('div');
+              div.classList.add('result-item');
+              div.textContent = brand;
+              div.onclick = () => selectMedicine(brand);
+              resultsDiv.appendChild(div);
+            });
+          } else {
+            resultsDiv.innerHTML = '<p>No alternatives found.</p>';
+          }
+        });
+    }
+
+    function selectMedicine(medicineName) {
+      document.querySelector('input[name="medicine_name"]').value = medicineName;
+      closeSearchModal();
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <center><h1>Order Medicines</h1>
+    <button onclick="window.location.href='/dashboard'" class="btn-red">← Back to Dashboard</button></center>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <p class="flash-message {{ category }}">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+      <!-- Delivery Mode -->
+      <div class="delivery-mode">
+        <label>
+          <input type="radio" name="mode" value="Home Delivery" onclick="toggleAddressField()"> Home Delivery
+        </label>
+        <label>
+          <input type="radio" name="mode" value="Pick from Store" onclick="toggleAddressField()"> Pick from Store
+        </label>
+      </div>
+
+      <!-- Delivery Address -->
+      <div id="address-box" style="display: none;">
+        <label>Delivery Address:</label>
+        <textarea name="address" rows="3" cols="30"></textarea>
+      </div><br>
+
+      <!-- Previous Prescription -->
+      <label>Select Previous Prescription (optional):</label>
+      <select name="previous_prescription">
+        <option value="">-- Select --</option>
+        {% for p in prescriptions %}
+          <option value="{{ p['prescription_filename'] }}">
+            {{ p['prescription_filename'] }} ({{ p['date'] }})
+          </option>
+        {% endfor %}
+      </select>
+
+      <!-- Upload New Prescription -->
+      <label>Upload New Prescription:</label>
+      <input type="file" name="prescription">
+
+      <!-- Search Alternative Medicines -->
+      <button type="button" onclick="openSearchModal()" class="btn-white">🔍 Search Alternative Medicines</button><br>
+
+      <!-- Medicine Name -->
+      <label for="medicine_name">Medicine Name:</label>
+      <input type="text" name="medicine_name" placeholder="Enter medicine name">
+
+      <!-- Submit -->
+      <button type="submit" class="btn-red">Place Order</button>
+    </form>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close" onclick="closeSearchModal()">&times;</span>
+      <h3>Search Alternatives</h3>
+      <input type="text" id="searchQuery" placeholder="Enter salt or brand">
+      <button type="button" onclick="searchAlternatives()" class="btn-white">Search</button>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+</body>
+</html>
+

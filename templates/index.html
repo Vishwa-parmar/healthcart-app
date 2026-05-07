@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - HealthCart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container glass-cardS">
+        <h1>Welcome to HealthCart</h1>
+        <p class="tagline">Your one-stop solution for ordering medicines online</p>
+        
+	<div class="intro">
+		<p>
+			At MediCare, we believe that healthcare should be simple, fast, and accessible for everyone. 
+			Whether you need to refill your regular prescription or find the right alternative to a medicine, 
+			we’re here to make the process smooth and hassle-free.
+		</p>
+		<p>
+			With our platform, you can easily upload your prescription, browse through a wide range of medicines, 
+			and choose whether you want them delivered to your doorstep or ready for pick-up at your nearest store. 
+			Our built-in alternative medicine search helps you find the best available options when your preferred brand 
+			is out of stock or too costly.
+		</p>
+		<p>
+			We aim to bring convenience, affordability, and reliability to your healthcare needs — 
+			because your well-being is our priority.
+		</p>
+	</div><br><br>
+
+
+        <div class="buttons">
+            <center><a href="{{ url_for('register') }}" class="btn-red register">📝 Register</a>
+            <a href="{{ url_for('login') }}" class="btn-red login">🔑 Login</a></center>
+        </div>
+    </div>
+</body>
+</html>

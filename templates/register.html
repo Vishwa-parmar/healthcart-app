@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container glass-card">
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <h1>Register</h1>
+        
+        <form action="{{ url_for('register') }}" method="POST" class="form-fields">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <!-- Submit button -->
+            <div style="display:flex; gap:0.75rem; justify-content:center; margin-top:1rem;">
+                <button type="submit" class="btn-red">Register</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

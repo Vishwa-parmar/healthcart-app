@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - HealthCart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="centered-page">
+
+<div class="admin-dashboard-wrapper">
+
+    <!-- Header -->
+    <div class="glass-card admin-header">
+        <h1>⚙️ Admin Dashboard</h1>
+        <a href="{{ url_for('admin_logout') }}" class="btn-red">🚪 Logout</a>
+    </div>
+
+    <!-- USERS SECTION -->
+    <div class="glass-card">
+        <h2>👤 Users</h2>
+        <div class="table-wrapper">
+            <table class="styled-table bordered-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td>{{ u.id }}</td>
+                        <td>{{ u.name }}</td>
+                        <td>{{ u.email }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ORDERS SECTION -->
+    <div class="glass-card">
+        <h2>📦 Orders</h2>
+        <div class="table-wrapper">
+            <table class="styled-table bordered-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User ID</th>
+                        <th>Delivery Mode</th>
+                        <th>Address</th>
+                        <th>Prescription</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in orders %}
+                    <tr>
+                        <td>{{ o.id }}</td>
+                        <td>{{ o.user_id }}</td>
+                        <td>{{ o.delivery_mode }}</td>
+                        <td>{{ o.address }}</td>
+                        <td>
+                            <a href="/uploads/prescriptions/{{ o.prescription_filename }}" target="_blank">
+                                {{ o.prescription_filename }}
+                            </a>
+                        </td>
+                        <td>
+                            {% set raw_status = o.status or '-' %}
+                            {% set status_value = raw_status|lower %}
+                            <span class="status-badge
+                                {% if status_value == 'order placed' %}status-order-placed{% endif %}
+                                {% if status_value == 'shipped' %}status-in-progress{% endif %}
+                                {% if status_value == 'delivered' %}status-delivered{% endif %}
+                                {% if status_value == 'cancelled' %}status-cancelled{% endif %}
+                            ">
+                                {{ raw_status }}
+                            </span>
+                        </td>
+                        <td>{{ o.date | datetimeformat }}</td>
+                        <td>
+                            <form method="POST" action="{{ url_for('update_order_status', order_id=o.id) }}">
+                                <select name="status" class="styled-select">
+                                    <option value="Order Placed" {% if o.status == "Order Placed" %}selected{% endif %}>Order Placed</option>
+                                    <option value="Shipped" {% if o.status == "Shipped" %}selected{% endif %}>Shipped</option>
+                                    <option value="Delivered" {% if o.status == "Delivered" %}selected{% endif %}>Delivered</option>
+                                    <option value="Cancelled" {% if o.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                                </select>
+                                <button type="submit" class="btn">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- APPOINTMENTS SECTION -->
+    <div class="glass-card">
+        <h2>🩺 Appointments</h2>
+        <div class="table-wrapper">
+            <table class="styled-table bordered-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User ID</th>
+                        <th>Doctor</th>
+                        <th>Hospital</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Report</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for a in appointments %}
+                    <tr>
+                        <td>{{ a.id }}</td>
+                        <td>{{ a.user_id }}</td>
+                        <td>{{ a.doctor_name }}</td>
+                        <td>{{ a.hospital_name }}</td>
+                        <td>{{ a.date | datetimeformat }}</td>
+                        <td>{{ a.time }}</td>
+                        <td>
+                            <a href="/uploads/reports/{{ a.report_filename }}" target="_blank">
+                                {{ a.report_filename }}
+                            </a>
+                        </td>
+                        <td>
+                            {% set raw_status = a.status or '-' %}
+                            {% set status_value = raw_status|lower %}
+                            <span class="status-badge
+                                {% if status_value == 'pending' %}status-pending{% endif %}
+                                {% if status_value == 'confirmed' %}status-confirmed{% endif %}
+                                {% if status_value == 'completed' %}status-completed{% endif %}
+                                {% if status_value == 'cancelled' %}status-cancelled{% endif %}
+                            ">
+                                {{ raw_status }}
+                            </span>
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('update_appointment_status', appointment_id=a.id) }}">
+                                <select name="status" class="styled-select">
+                                    <option value="Pending" {% if a.status == "Pending" %}selected{% endif %}>Pending</option>
+                                    <option value="Confirmed" {% if a.status == "Confirmed" %}selected{% endif %}>Confirmed</option>
+                                    <option value="Completed" {% if a.status == "Completed" %}selected{% endif %}>Completed</option>
+                                    <option value="Cancelled" {% if a.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                                </select>
+                                <button type="submit" class="btn">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+

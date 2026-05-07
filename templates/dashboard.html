@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - HealthCart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message alert alert-{{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <h2 class="dashboard-title">Welcome, {{ name }} 👋</h2>
+
+  <!-- 2x2 Grid -->
+  <div class="dashboard-grid">
+    <a href="{{ url_for('order') }}" class="btn-white">😷 Order Medicines</a>
+    <a href="{{ url_for('view_prescriptions') }}" class="btn-white">💊 View Prescriptions</a>
+    <a href="{{ url_for('my_orders') }}" class="btn-white">📃 My Orders</a>
+    <a href="{{ url_for('book_appointment') }}" class="btn-white">📌 Book Appointment</a>
+  </div>
+
+  <!-- Centered Single Buttons -->
+  <div class="center-buttons">
+    <a href="{{ url_for('my_appointments') }}" class="btn-white">📖 View Appointment History</a>
+    <a href="{{ url_for('logout') }}" class="btn-red">🚪 Logout</a>
+  </div>
+
+</div>
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.flash-message').forEach(el => {
+      el.style.transition = 'opacity 0.5s ease';
+      el.style.opacity = '0';
+      setTimeout(() => el.remove(), 500);
+    });
+  }, 7000); // 7 seconds
+</script>
+
+
+</body>
+</html>
+
